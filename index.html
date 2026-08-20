@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지구과학 탐구 주제 도서관</title>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --color-primary-500:#0064FF; --color-primary-600:#0050D9; --color-primary-700:#003EA8;
+  --color-neutral-100:#F2F4F6; --color-neutral-200:#E5E8EB; --color-neutral-300:#D1D6DB;
+  --color-neutral-700:#8B95A1; --color-neutral-800:#4E5968; --color-neutral-900:#191F28;
+  --color-success-bg:#E8F8EE; --color-success-fg:#00A85A;
+  --color-warning-bg:#FFF4D6; --color-warning-fg:#FF9500;
+  --color-error-bg:#FFE8E8; --color-error-fg:#FF4040;
+  --color-info-bg:#E8F2FF; --color-info-fg:#0064FF;
+  --bg-base:#FFFFFF; --bg-subtle:#F2F4F6; --bg-elevated:#FFFFFF; --bg-overlay:rgba(25,31,40,.5);
+  --text-primary:#191F28; --text-secondary:#4E5968; --text-tertiary:#8B95A1; --text-disabled:#B0B8C1;
+  --border-default:#E5E8EB; --border-subtle:#F2F4F6; --border-strong:#D1D6DB; --border-focus:#0064FF;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:14px; --radius-xl:20px; --radius-full:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04); --shadow-md:0 4px 12px rgba(0,0,0,.06); --shadow-lg:0 8px 24px rgba(0,0,0,.10);
+  --duration-fast:100ms; --duration-base:250ms; --ease-out:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="dark"]{
+  --bg-base:#17171C; --bg-subtle:#21232A; --bg-elevated:#1D1E24;
+  --border-default:#2C2F37; --border-subtle:#25262D; --border-strong:#3A3D46;
+  --text-primary:#F2F4F6; --text-secondary:#B0B8C1; --text-tertiary:#7C8493; --text-disabled:#565B66;
+  --color-neutral-100:#21232A; --color-neutral-200:#2C2F37;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow-md:0 4px 14px rgba(0,0,0,.4); --shadow-lg:0 8px 26px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:var(--bg-subtle); color:var(--text-primary);
+  font-family:'Toss Product Sans',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  letter-spacing:-.012em; line-height:1.5; }
+.app-shell{ max-width:1000px; margin:0 auto; padding:18px 20px 70px; }
+.topbar{ display:flex; align-items:center; height:52px; }
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{ width:26px; height:26px; border-radius:58% 42% 62% 38%; background:var(--color-primary-500);
+  transform:rotate(-24deg); box-shadow:inset -5px -5px 0 rgba(0,0,0,.1); flex:0 0 auto; }
+.brand-text strong{ font-size:19px; font-weight:800; letter-spacing:-.03em; display:block; }
+.brand-text span{ font-size:12px; font-weight:600; color:var(--text-tertiary); }
+.top-actions{ margin-left:auto; display:flex; gap:8px; }
+.icon-button{ width:38px; height:38px; border:1px solid var(--border-subtle); border-radius:var(--radius-full);
+  background:var(--bg-elevated); color:var(--text-secondary); display:grid; place-items:center; cursor:pointer; }
+.icon-button:hover{ background:var(--bg-subtle); }
+.hero{ margin-top:14px; padding:22px; border-radius:var(--radius-xl); background:var(--bg-elevated);
+  border:1px solid var(--border-subtle); box-shadow:var(--shadow-sm);
+  display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.hero-eyebrow{ font-size:13px; font-weight:650; color:var(--text-secondary); }
+.hero-stats-row{ margin-top:6px; display:flex; gap:22px; flex-wrap:wrap; }
+.hero-stat b{ display:block; font-size:26px; font-weight:800; letter-spacing:-.03em; }
+.hero-stat span{ font-size:12px; font-weight:650; color:var(--text-tertiary); }
+.btn{ font:700 15px/1 'Toss Product Sans',Pretendard,sans-serif; letter-spacing:-.01em; border-radius:var(--radius-md);
+  padding:13px 20px; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; cursor:pointer;
+  transition:background var(--duration-fast),transform var(--duration-fast); white-space:nowrap; }
+.btn:active{ transform:scale(.98); }
+.btn-primary{ background:var(--color-primary-500); color:#fff; box-shadow:var(--shadow-sm); }
+.btn-primary:hover{ background:var(--color-primary-600); }
+.btn-secondary{ background:var(--bg-subtle); color:var(--text-primary); }
+.btn-secondary:hover{ background:var(--color-neutral-200); }
+.btn-danger{ background:var(--color-error-bg); color:var(--color-error-fg); }
+.btn-sm{ padding:9px 14px; font-size:13px; border-radius:var(--radius-sm); }
+.admin-panel{ margin-top:14px; background:var(--bg-elevated); border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg); overflow:hidden; max-height:0; transition:max-height var(--duration-base) var(--ease-out); }
+.admin-panel.open{ max-height:2200px; }
+.admin-inner{ padding:22px; }
+.admin-inner h3{ margin:0 0 4px; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+.admin-inner .sub{ margin:0 0 16px; font-size:13px; font-weight:600; color:var(--text-tertiary); }
+.adm-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.adm-row label{ font-size:12.5px; font-weight:700; color:var(--text-secondary); min-width:120px; }
+.input{ background:var(--bg-subtle); border:0; border-radius:var(--radius-md); padding:12px 14px; font-size:14px;
+  font-family:inherit; color:var(--text-primary); flex:1; min-width:220px; outline:none; }
+.input:focus{ outline:2px solid var(--border-focus); outline-offset:-2px; }
+textarea.input{ width:100%; min-height:100px; font-family:monospace; font-size:12.5px; resize:vertical; }
+#sourceStatus{ background:var(--bg-subtle); border-radius:var(--radius-md); padding:11px 14px; font-size:12.5px;
+  color:var(--text-secondary); margin-bottom:14px; font-weight:600; }
+#dataMsg{ font-size:12.5px; font-weight:650; padding:11px 14px; border-radius:var(--radius-md); margin-top:10px; display:none; white-space:pre-wrap; }
+#dataMsg.info{ display:block; background:var(--color-info-bg); color:var(--color-info-fg); }
+#dataMsg.success{ display:block; background:var(--color-success-bg); color:var(--color-success-fg); }
+#dataMsg.error{ display:block; background:var(--color-error-bg); color:var(--color-error-fg); }
+#debugBox{ margin-top:10px; font-size:11.5px; font-family:monospace; background:var(--bg-subtle); border-radius:var(--radius-md);
+  padding:12px 14px; color:var(--text-secondary); display:none; white-space:pre-wrap; max-height:240px; overflow:auto; }
+details.guide{ margin-top:14px; font-size:12.5px; color:var(--text-secondary); }
+details.guide summary{ cursor:pointer; font-weight:750; color:var(--text-primary); }
+details.guide ol,details.guide ul{ margin:10px 0; padding-left:20px; line-height:1.8; }
+details.guide code{ background:var(--bg-subtle); padding:2px 6px; border-radius:6px; font-size:11.5px; }
+hr.sep{ border:none; border-top:1px solid var(--border-subtle); margin:16px 0; }
+.card{ background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:18px; }
+.filter-card{ margin-top:16px; box-shadow:var(--shadow-sm); }
+.f-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.f-row + .f-row{ margin-top:14px; }
+.f-label{ font-size:12px; font-weight:750; color:var(--text-tertiary); min-width:64px; }
+.tag{ padding:8px 14px; border-radius:var(--radius-full); font-size:13px; font-weight:700; display:inline-flex;
+  align-items:center; gap:5px; cursor:pointer; border:1px solid var(--border-default); background:var(--bg-base);
+  color:var(--text-secondary); transition:all var(--duration-fast); white-space:nowrap; }
+.tag:hover{ border-color:var(--border-strong); }
+.tag.is-active{ background:var(--color-primary-500); border-color:var(--color-primary-500); color:#fff; }
+.tag-static{ padding:3px 9px; border-radius:var(--radius-full); font-size:11px; font-weight:750; display:inline-flex; align-items:center; gap:4px; }
+.tag-outline{ border:1px solid var(--border-default); color:var(--text-secondary); background:transparent; }
+.tag-neutral{ background:var(--bg-subtle); color:var(--text-secondary); }
+select.input{ appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'><path d='M4 6l4 4 4-4' stroke='%238B95A1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:34px; }
+.toolbar-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:10px; }
+#resultCount{ font-size:13px; color:var(--text-tertiary); font-weight:650; }
+.grid{ margin-top:18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:14px; }
+.topic-card{ background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:var(--radius-lg);
+  padding:18px; cursor:pointer; box-shadow:var(--shadow-sm); transition:transform var(--duration-fast),box-shadow var(--duration-fast);
+  display:flex; flex-direction:column; gap:10px; }
+.topic-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.badges{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.majorTags{ display:flex; gap:5px; flex-wrap:wrap; }
+.topic-card h3{ margin:0; font-size:16px; font-weight:750; letter-spacing:-.015em; line-height:1.4; }
+.topic-card p.bg{ margin:0; font-size:13px; font-weight:500; color:var(--text-secondary); flex:1;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.card-footer-row{ display:flex; justify-content:space-between; align-items:center; }
+.resource-mini{ display:flex; gap:6px; }
+.resource-mini span{ font-size:11px; font-weight:700; color:var(--text-tertiary); display:flex; align-items:center; gap:3px; }
+.card-more{ font-size:12.5px; font-weight:750; color:var(--color-primary-500); }
+#emptyMsg{ text-align:center; padding:70px 20px; color:var(--text-tertiary); display:none; font-weight:600; }
+.overlay{ position:fixed; inset:0; background:var(--bg-overlay); display:none; align-items:center; justify-content:center;
+  padding:20px; z-index:100; backdrop-filter:blur(2px); }
+.overlay.show{ display:flex; }
+.modal{ background:var(--bg-elevated); max-width:680px; width:100%; max-height:88vh; overflow-y:auto;
+  border-radius:var(--radius-xl); padding:26px 24px 24px; position:relative; box-shadow:var(--shadow-lg);
+  animation:pop var(--duration-fast) var(--ease-out); border:1px solid var(--border-subtle); }
+@keyframes pop{ from{ transform:scale(.97); opacity:0;} to{ transform:scale(1); opacity:1;} }
+.modal .close{ position:absolute; right:16px; top:16px; border:0; background:var(--bg-subtle); width:32px; height:32px;
+  border-radius:var(--radius-full); font-size:15px; cursor:pointer; color:var(--text-secondary); }
+.modal h2{ margin:16px 0 6px; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.4; padding-right:30px; }
+.modal .section-label{ font-size:11px; font-weight:750; color:var(--text-tertiary); margin:20px 0 8px; display:flex; align-items:center; gap:5px; }
+.modal .bgbox{ background:var(--bg-subtle); border-radius:var(--radius-md); padding:14px 16px; font-size:13.5px;
+  font-weight:500; color:var(--text-secondary); }
+.stepblock{ border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 16px; margin-bottom:10px;
+  display:flex; gap:12px; align-items:flex-start; }
+.stepblock .num{ flex:0 0 auto; width:24px; height:24px; border-radius:var(--radius-full); background:var(--color-primary-500);
+  color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.stepblock .summary{ font-size:13.5px; font-weight:500; color:var(--text-primary); line-height:1.6; }
+.chiplist{ display:flex; flex-wrap:wrap; gap:6px; }
+.chiplist .tag-static{ background:var(--color-info-bg); color:var(--color-info-fg); }
+.reslist{ display:flex; flex-direction:column; gap:8px; }
+.resitem{ display:flex; gap:8px; align-items:flex-start; font-size:13px; font-weight:500; color:var(--text-secondary);
+  background:var(--bg-subtle); border-radius:var(--radius-md); padding:10px 12px; }
+.resitem b{ flex:0 0 auto; }
+.resitem a{ color:var(--color-primary-500); font-weight:700; text-decoration:none; word-break:break-all; }
+.resitem a:hover{ text-decoration:underline; }
+.modal-actions{ display:flex; gap:8px; margin-top:22px; flex-wrap:wrap; }
+.modal-actions .btn{ flex:1; min-width:140px; }
+footer{ text-align:center; padding:34px 20px 10px; color:var(--text-tertiary); font-size:12px; font-weight:600; }
+@media (max-width:680px){
+  .app-shell{ padding:14px 14px 60px; }
+  .hero{ flex-direction:column; align-items:stretch; }
+  .hero .btn-primary{ width:100%; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text"><strong>탐구 도서관</strong><span>지구과학Ⅰ·Ⅱ 추천 주제</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-button" id="themeToggle" aria-label="다크모드 전환">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-button" id="adminToggleBtn" aria-label="데이터 관리">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">우리 학교 탐구 주제 라이브러리</div>
+      <div class="hero-stats-row" id="statsBox"></div>
+    </div>
+    <button id="randomBtn" class="btn btn-primary">🎲 오늘의 랜덤 추천</button>
+  </section>
+
+  <section id="adminPanel" class="admin-panel open">
+    <div class="admin-inner">
+      <h3>📡 탐구 주제 데이터 관리</h3>
+      <p class="sub">아래 구글시트 링크가 자동으로 연결되어 있습니다. 확인 후 필요하면 새로고침하세요.</p>
+      <div id="sourceStatus"></div>
+      <div class="adm-row">
+        <label>구글시트 CSV 링크</label>
+        <input type="url" id="sheetUrlInput" class="input" placeholder="https://docs.google.com/.../pub?output=csv">
+      </div>
+      <div class="adm-row" style="justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" id="refreshUrlBtn">🔄 새로고침</button>
+        <button class="btn btn-primary btn-sm" id="loadUrlBtn">불러오기</button>
+      </div>
+      <div class="adm-row">
+        <label>CSV 파일 업로드</label>
+        <input type="file" id="fileInput" class="input" accept=".csv,text/csv">
+      </div>
+      <div class="adm-row" style="align-items:flex-start;">
+        <label style="margin-top:9px;">CSV 붙여넣기</label>
+        <div style="flex:1; min-width:220px;">
+          <textarea id="pasteArea" class="input" placeholder="시트 데이터를 그대로 복사해 붙여넣어도 됩니다"></textarea>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" id="applyPasteBtn">이 내용으로 적용</button>
+            <button class="btn btn-secondary btn-sm" id="copyHeaderBtn">표준 헤더 복사</button>
+          </div>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="adm-row">
+        <button class="btn btn-secondary btn-sm" id="downloadCurrentBtn">⬇️ 현재 데이터 다운로드</button>
+        <button class="btn btn-secondary btn-sm" id="downloadBlankBtn">⬇️ 빈 양식 다운로드</button>
+        <button class="btn btn-secondary btn-sm" id="showDebugBtn">🔍 원본 헤더 확인</button>
+        <button class="btn btn-danger btn-sm" id="resetBtn">↩️ 기본 데이터로 초기화</button>
+      </div>
+      <div id="dataMsg"></div>
+      <div id="debugBox"></div>
+      <details class="guide">
+        <summary>📘 시트 열 구성 안내</summary>
+        <ul>
+          <li><b>단원명 · 탐구 유형 · 탐구 주제 · 탐구 배경</b> — 필수 열</li>
+          <li><b>세부 탐구 과정</b> — 한 셀에 <code>1. ... / 2. ... / 3. ...</code> 형태로 입력 (슬래시로 구분)</li>
+          <li><b>활용 데이터/사이트</b> — 쉼표(,)로 여러 항목 구분</li>
+          <li><b>추천 도서/참고자료</b> — 쉼표(,)로 여러 항목 구분. 『 』 표시가 있으면 도서로, URL이 있으면 링크로 자동 인식</li>
+          <li><b>전공분야</b> (선택) — 있으면 진로/전공 필터가 자동으로 나타납니다</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="filter-card card">
+    <div class="f-row"><span class="f-label">대단원</span><div id="catChips" class="f-row" style="margin:0;"></div></div>
+    <div class="f-row"><span class="f-label">단원</span><select id="unitSelect" class="input" style="min-width:240px;"></select></div>
+    <div class="f-row"><span class="f-label">탐구유형</span><div id="typeChips" class="f-row" style="margin:0;"></div></div>
+    <div class="f-row" id="majorFilterRow" style="display:none;"><span class="f-label">진로/전공</span><div id="majorChips" class="f-row" style="margin:0;"></div></div>
+    <div class="f-row"><span class="f-label">검색</span><input type="text" id="searchInput" class="input" placeholder="키워드로 검색"></div>
+    <div class="toolbar-bottom"><span id="resultCount"></span></div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+  <div id="emptyMsg">😥 조건에 맞는 탐구 주제가 없습니다. 필터를 변경해 보세요.</div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
+<footer>지구과학 탐구 주제 도서관 · 자유롭게 참고하여 나만의 탐구를 설계해보세요 ✨</footer>
+
+<script>
+/* ============ 0. 설정: 제공해주신 게시 링크 ============ */
+const CONFIG = {
+  SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRIBbHZlGBPVCzS7fE8bLhKTVklKtIqze82XNtK1p8wm45KXhZ7Lb2yd2IXfNwYUyVW0kvhoppTHgug/pub?gid=0&single=true&output=csv"
+};
+
+/* ============ 1. 스타일 매핑 ============ */
+const TYPE_STYLE = {
+  '개념 심화 탐구형': {bg:'var(--color-info-bg)',    fg:'var(--color-info-fg)',    icon:'🔬'},
+  '의문점 해결형':   {bg:'var(--color-warning-bg)', fg:'var(--color-warning-fg)', icon:'❓'},
+  '가설 검증형':     {bg:'var(--color-error-bg)',   fg:'var(--color-error-fg)',   icon:'⚖️'},
+  '데이터 분석형':   {bg:'var(--color-success-bg)', fg:'var(--color-success-fg)', icon:'📊'}
+};
+function typeStyleOf(t){ return TYPE_STYLE[t] || {bg:'var(--bg-subtle)', fg:'var(--text-secondary)', icon:'🧪'}; }
+const CAT_META = {'1':{name:'고체지구(1편)',icon:'🌍'},'2':{name:'해양(2편)',icon:'🌊'},'3':{name:'대기(3편)',icon:'🌤️'}};
+const MAJOR_ICON = {'지구물리학':'🧲','지질학':'🪨','대기과학':'🌪️','해양학':'🌊','천문학':'🔭','환경과학':'🌱'};
+function catMeta(id){ return CAT_META[id] || {name:`${id}편`, icon:'📚'}; }
+function majorIconOf(m){ return MAJOR_ICON[m] || '📌'; }
+function getCatFromUnit(unit){ const m=(unit||'').match(/^(\d+)-/); return m? m[1] : '0'; }
+function autoLinkify(text){
+  const urlRe = /((https?:\/\/|www\.)[^\s,;)\]]+)/gi;
+  return String(text).replace(urlRe, (m)=>{
+    const href = m.startsWith('http') ? m : 'https://'+m;
+    return `<a href="${href}" target="_blank" rel="noopener">${m}</a>`;
+  });
+}
+function resourceIcon(text){
+  if(/https?:\/\/|www\./i.test(text)) return '🔗';
+  if(/『|』|「|」/.test(text)) return '📖';
+  return '📚';
+}
+/* 쉼표/세미콜론/줄바꿈 기준 다중 값 분리 (단, 도서명 안의 쉼표는 보호) */
+function splitMulti(text){
+  if(!text) return [];
+  let parts = String(text).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length<=1) parts = String(text).split(/,(?![^『]*』)/).map(s=>s.trim()).filter(Boolean);
+  return parts;
+}
+/* "세부 탐구 과정" 한 셀 → 번호별 단계로 분리: "1. ... / 2. ... / 3. ..." */
+function parseStepsFlat(text){
+  if(!text) return [];
+  let byLine = String(text).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  let segments = byLine.length>1 ? byLine : String(text).split(/\s*\/\s*(?=\d+[.)])/).map(s=>s.trim()).filter(Boolean);
+  if(segments.length===0) segments=[String(text).trim()];
+  return segments.filter(Boolean).map(seg=>{
+    const m = seg.match(/^(\d+)[.\)]\s*(.+)$/s);
+    return { summary: (m ? m[2] : seg).trim() };
+  });
+}
+
+/* ============ 2. 안내용 폴백 데이터 ============ */
+const DEFAULT_DATA = [
+  {id:"SAMPLE-1", unit:"1-1. 예시 단원", type:"개념 심화 탐구형",
+   title:"⚠️ 시트 연결 대기 중 — 상단 [불러오기]를 눌러주세요",
+   bg:"구글시트 CSV 링크가 아직 확인되지 않았습니다.",
+   steps:[{summary:"구글시트가 '웹에 게시(CSV)' 상태인지 확인해주세요."},
+          {summary:"데이터 관리 패널에서 [불러오기]를 눌러보세요."}],
+   dataUsed:[], resources:[], majors:[]}
+];
+
+let DATA = [];
+let currentSheetUrl = CONFIG.SHEET_CSV_URL || '';
+let lastRawHeaders = [];
+let hasMajorsData = false;
+
+/* ============ 3. CSV 파서 ============ */
+function parseCSVRaw(text){
+  const rows=[]; let row=[], field='', inQ=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"'; i++;} else inQ=false; }
+      else field+=c;
+    } else {
+      if(c==='"') inQ=true;
+      else if(c===','){ row.push(field); field=''; }
+      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else if(c==='\r'){}
+      else field+=c;
+    }
+  }
+  if(field.length>0||row.length>0){ row.push(field); rows.push(row); }
+  return rows.filter(r=>r.some(v=>String(v).trim()!==''));
+}
+const HEADER_ALIASES = {
+  id:['topicid','id','번호','no','순번'],
+  unit:['단원명','단원','대단원','중단원','챕터','chapter','unit'],
+  type:['탐구유형','유형','탐구타입','type'],
+  title:['탐구주제','주제','제목','title'],
+  bg:['탐구배경','배경','background','개요'],
+  stepsAll:['세부탐구과정','탐구과정','세부과정','탐구방법','탐구절차','탐구단계'],
+  step1:['step1','과정1','1단계'],
+  step1detail:['step1상세','1단계상세','step1detail'],
+  step2:['step2','과정2','2단계'],
+  step2detail:['step2상세','2단계상세','step2detail'],
+  step3:['step3','과정3','3단계'],
+  step3detail:['step3상세','3단계상세','step3detail'],
+  dataused:['활용데이터사이트','활용데이터','데이터사이트','활용사이트','데이터','자료','dataused'],
+  resources:['추천도서참고자료','참고자료추천도서','추천도서참고문헌','추천서적참고자료','추천도서','참고자료'],
+  majors:['전공분야','전공','진로','추천전공','major','majors','분야','관련전공','추천진로']
+};
+/* 공백/언더바/괄호/슬래시 제거 후 비교 */
+function normHeader(h){ return String(h||'').trim().toLowerCase().replace(/[\s_\-()\/]/g,''); }
+function parseCSVToItems(text){
+  const rows = parseCSVRaw(text);
+  if(rows.length<2) throw new Error('데이터 행이 없습니다. (헤더 1줄 + 데이터가 최소 1줄 이상 필요)');
+  const header = rows[0];
+  lastRawHeaders = header.map(h=>h.trim());
+  const colIdx = {};
+  header.forEach((h,i)=>{
+    const n=normHeader(h);
+    for(const key in HEADER_ALIASES){ if(HEADER_ALIASES[key].includes(n) && colIdx[key]==null) colIdx[key]=i; }
+  });
+  const missing = ['unit','type','title','bg'].filter(k=>colIdx[k]==null);
+  if(missing.length){
+    const label = {unit:'단원명', type:'탐구 유형', title:'탐구 주제', bg:'탐구 배경'};
+    throw new Error(
+      `다음 필수 열을 찾지 못했습니다: ${missing.map(m=>label[m]).join(', ')}\n`+
+      `실제 시트에서 읽은 헤더: [ ${lastRawHeaders.join(' | ')} ]`
+    );
+  }
+  const items=[]; const warnings=[]; let majorsFound=false;
+  for(let r=1;r<rows.length;r++){
+    const row=rows[r]; const get=(idx)=> idx==null?'':(row[idx]||'').trim();
+    const unit=get(colIdx.unit), type=get(colIdx.type), title=get(colIdx.title), bg=get(colIdx.bg);
+
+    let steps=[];
+    if(colIdx.stepsAll!=null && get(colIdx.stepsAll)){
+      steps = parseStepsFlat(get(colIdx.stepsAll));
+    } else {
+      const s1=get(colIdx.step1), s2=get(colIdx.step2), s3=get(colIdx.step3);
+      if(s1) steps.push({summary:s1}); if(s2) steps.push({summary:s2}); if(s3) steps.push({summary:s3});
+    }
+
+    const dataUsed = splitMulti(get(colIdx.dataused));
+    const resources = splitMulti(get(colIdx.resources));
+
+    let majors = get(colIdx.majors).split(/[\/,;|]/).map(s=>s.trim()).filter(Boolean);
+    if(majors.length){ majorsFound = true; }
+
+    let id=get(colIdx.id); if(!id) id='T-'+String(r).padStart(3,'0');
+    if(!unit||!type||!title||!bg){ warnings.push(`${r+1}행: 필수 정보(단원/유형/주제/배경) 누락으로 건너뜀`); continue; }
+    if(steps.length===0) steps=[{summary:'탐구 과정 정보가 입력되지 않았습니다.'}];
+    items.push({id,unit,type,title,bg,steps,dataUsed,resources,majors});
+  }
+  hasMajorsData = majorsFound;
+  return {items,warnings};
+}
+function csvEscape(v){ v=v==null?'':String(v); if(/[",\n]/.test(v)) v='"'+v.replace(/"/g,'""')+'"'; return v; }
+function downloadCSV(filename, rows2D){
+  const csv = rows2D.map(r=>r.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob(["\uFEFF"+csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+}
+
+/* ============ 4. 데이터 적용/저장/불러오기 ============ */
+function applyNewData(items, meta){
+  DATA = items;
+  localStorage.setItem('es_topics_data_v4', JSON.stringify(items));
+  localStorage.setItem('es_topics_meta_v4', JSON.stringify(meta));
+  localStorage.setItem('es_topics_hasMajors_v4', JSON.stringify(hasMajorsData));
+  rebuildAllUIfromData(); updateSourceStatusLine(meta);
+}
+function resetToDefault(){
+  localStorage.removeItem('es_topics_data_v4'); localStorage.removeItem('es_topics_meta_v4'); localStorage.removeItem('es_topics_hasMajors_v4');
+  DATA = DEFAULT_DATA; hasMajorsData=false; rebuildAllUIfromData(); updateSourceStatusLine({type:'default'});
+  showMsg('기본 안내 데이터로 초기화되었습니다.','info');
+}
+async function loadFromURL(url){
+  if(!url){ showMsg('URL을 입력해주세요.','error'); return; }
+  showMsg('🔄 불러오는 중...','info');
+  try{
+    const res = await fetch(url, {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP 오류 '+res.status+' — 링크가 "웹에 게시(CSV)" 상태인지 확인해주세요.');
+    const text = await res.text();
+    const {items, warnings} = parseCSVToItems(text);
+    if(items.length===0) throw new Error('열은 인식했지만 유효한 데이터 행이 없습니다.');
+    currentSheetUrl = url;
+    applyNewData(items, {type:'sheet', label:url, updatedAt:Date.now()});
+    showMsg(`✅ Google Sheets에서 ${items.length}개 항목을 불러왔습니다.`+(warnings.length?` (⚠️ ${warnings.length}건 제외됨)`:''), 'success');
+    document.getElementById('debugBox').style.display='none';
+  }catch(err){
+    showMsg('❌ 불러오기 실패\n'+err.message, 'error');
+    if(lastRawHeaders.length){
+      document.getElementById('debugBox').style.display='block';
+      document.getElementById('debugBox').textContent = '시트에서 읽은 실제 헤더 목록:\n['+lastRawHeaders.join(' | ')+']';
+    }
+  }
+}
+function showMsg(text,type){ const box=document.getElementById('dataMsg'); box.textContent=text; box.className=type; }
+function updateSourceStatusLine(meta){
+  const box = document.getElementById('sourceStatus');
+  const date = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('ko-KR') : '';
+  let html='';
+  if(meta.type==='sheet') html=`🔗 <b>Google Sheets 연동됨</b> · 마지막 동기화: ${date}`;
+  else if(meta.type==='file') html=`📁 <b>업로드 파일 사용 중</b>: ${meta.label} · ${date}`;
+  else if(meta.type==='paste') html=`📝 <b>붙여넣은 CSV 사용 중</b> · ${date}`;
+  else html=`📦 <b>대기 상태</b> — 아직 시트 데이터를 불러오지 못했습니다 (${DATA.length}개 안내 항목 표시 중)`;
+  box.innerHTML = html;
+}
+
+/* ============ 5. 필터/렌더 ============ */
+let state = { cat:'all', unit:'all', type:'all', major:'all', q:'' };
+function getUniqueCats(){ return [...new Set(DATA.map(d=>getCatFromUnit(d.unit)))].sort(); }
+function getUniqueTypes(){ return [...new Set(DATA.map(d=>d.type))]; }
+function getUniqueMajors(){ return [...new Set(DATA.flatMap(d=>d.majors))]; }
+function renderChipGroup(container, values, activeValue, iconFn, labelFn, onSelect){
+  container.innerHTML='';
+  const allBtn=document.createElement('button');
+  allBtn.className='tag'+(activeValue==='all'?' is-active':''); allBtn.textContent='전체'; allBtn.dataset.value='all';
+  container.appendChild(allBtn);
+  values.forEach(v=>{
+    const btn=document.createElement('button');
+    btn.className='tag'+(v===activeValue?' is-active':''); btn.dataset.value=v; btn.textContent=`${iconFn(v)} ${labelFn(v)}`;
+    container.appendChild(btn);
+  });
+  [...container.children].forEach(btn=>{
+    btn.onclick=()=>{ [...container.children].forEach(b=>b.classList.remove('is-active')); btn.classList.add('is-active'); onSelect(btn.dataset.value); };
+  });
+}
+function populateCategoryChips(){
+  renderChipGroup(document.getElementById('catChips'), getUniqueCats(), state.cat,
+    (v)=>catMeta(v).icon, (v)=>catMeta(v).name,
+    (val)=>{ state.cat=val; state.unit='all'; populateUnitSelect(); render(); });
+}
+function populateTypeChips(){
+  renderChipGroup(document.getElementById('typeChips'), getUniqueTypes(), state.type,
+    (v)=>typeStyleOf(v).icon, (v)=>v, (val)=>{ state.type=val; render(); });
+}
+function populateMajorChips(){
+  const row = document.getElementById('majorFilterRow');
+  if(!hasMajorsData){ row.style.display='none'; state.major='all'; return; }
+  row.style.display='flex';
+  renderChipGroup(document.getElementById('majorChips'), getUniqueMajors(), state.major,
+    (v)=>majorIconOf(v), (v)=>v, (val)=>{ state.major=val; render(); });
+}
+function populateUnitSelect(){
+  const sel=document.getElementById('unitSelect');
+  const cats=getUniqueCats(); const units=[...new Set(DATA.map(d=>d.unit))];
+  let html=`<option value="all">전체 단원</option>`;
+  cats.forEach(c=>{
+    if(state.cat!=='all' && state.cat!==c) return;
+    const list=units.filter(u=>getCatFromUnit(u)===c); if(list.length===0) return;
+    html+=`<optgroup label="${catMeta(c).icon} ${catMeta(c).name}">`;
+    list.forEach(u=> html+=`<option value="${u}">${u}</option>`);
+    html+=`</optgroup>`;
+  });
+  sel.innerHTML=html;
+  sel.value=(state.unit!=='all' && units.includes(state.unit)) ? state.unit : 'all';
+}
+function matchesFilter(item){
+  if(state.cat!=='all' && getCatFromUnit(item.unit)!==state.cat) return false;
+  if(state.unit!=='all' && item.unit!==state.unit) return false;
+  if(state.type!=='all' && item.type!==state.type) return false;
+  if(hasMajorsData && state.major!=='all' && !item.majors.includes(state.major)) return false;
+  if(state.q){
+    const q=state.q.toLowerCase();
+    const hay=(item.title+item.bg+item.unit+item.steps.map(s=>s.summary).join(' ')+item.majors.join(' ')+item.dataUsed.join(' ')+item.resources.join(' ')).toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+function render(){
+  const grid=document.getElementById('grid'); const empty=document.getElementById('emptyMsg');
+  const filtered=DATA.filter(matchesFilter);
+  document.getElementById('resultCount').textContent=`총 ${filtered.length}개 주제 · 전체 ${DATA.length}개`;
+  if(filtered.length===0){ grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML=filtered.map(item=>{
+    const ts=typeStyleOf(item.type); const cm=catMeta(getCatFromUnit(item.unit));
+    const majorHtml = item.majors.length ? `<div class="majorTags">${item.majors.map(m=>`<span class="tag-static tag-outline">${majorIconOf(m)} ${m}</span>`).join('')}</div>` : '';
+    return `
+    <div class="topic-card" data-id="${item.id}">
+      <div class="badges">
+        <span class="tag-static tag-neutral">${item.id}</span>
+        <span class="tag-static tag-neutral">${cm.icon} ${item.unit.split('. ')[1]||item.unit}</span>
+      </div>
+      <span class="tag-static" style="width:fit-content;background:${ts.bg};color:${ts.fg};">${ts.icon} ${item.type}</span>
+      ${majorHtml}
+      <h3>${item.title}</h3>
+      <p class="bg">${item.bg}</p>
+      <div class="card-footer-row">
+        <div class="resource-mini">
+          ${item.dataUsed.length?`<span>📊 데이터 ${item.dataUsed.length}</span>`:''}
+          ${item.resources.length?`<span>📚 자료 ${item.resources.length}</span>`:''}
+        </div>
+        <span class="card-more">자세히 보기 →</span>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.topic-card').forEach(card=>{
+    card.addEventListener('click', ()=> openModal(card.dataset.id));
+  });
+}
+function updateStats(){
+  const units=[...new Set(DATA.map(d=>d.unit))];
+  document.getElementById('statsBox').innerHTML=`
+    <div class="hero-stat"><b>${DATA.length}</b><span>탐구 주제</span></div>
+    <div class="hero-stat"><b>${units.length}</b><span>단원</span></div>
+    ${hasMajorsData?`<div class="hero-stat"><b>${getUniqueMajors().length}</b><span>진로 분야</span></div>`:''}
+  `;
+}
+function rebuildAllUIfromData(){
+  const cats=getUniqueCats(); if(state.cat!=='all'&&!cats.includes(state.cat)) state.cat='all';
+  const types=getUniqueTypes(); if(state.type!=='all'&&!types.includes(state.type)) state.type='all';
+  const majors=getUniqueMajors(); if(state.major!=='all'&&!majors.includes(state.major)) state.major='all';
+  populateCategoryChips(); populateUnitSelect(); populateTypeChips(); populateMajorChips();
+  render(); updateStats();
+}
+
+/* ============ 6. 모달 ============ */
+function openModal(id){
+  const item=DATA.find(d=>d.id===id);
+  const ts=typeStyleOf(item.type);
+  const overlay=document.getElementById('overlay'); const modal=document.getElementById('modalBody');
+  const majorHtml = item.majors.length ? `<div class="majorTags" style="margin:12px 0;">${item.majors.map(m=>`<span class="tag-static tag-outline">${majorIconOf(m)} ${m}</span>`).join('')}</div>` : '';
+  const stepsHtml=item.steps.map((s,i)=>`
+    <div class="stepblock">
+      <span class="num">${i+1}</span><span class="summary">${autoLinkify(s.summary)}</span>
+    </div>`).join('');
+  const dataHtml = item.dataUsed.length ? `
+    <div class="section-label">📊 활용 데이터 / 사이트</div>
+    <div class="chiplist">${item.dataUsed.map(d=>`<span class="tag-static">${autoLinkify(d)}</span>`).join('')}</div>` : '';
+  const resHtml = item.resources.length ? `
+    <div class="section-label">📚 추천 도서 · 참고자료</div>
+    <div class="reslist">${item.resources.map(r=>`<div class="resitem"><b>${resourceIcon(r)}</b><span>${autoLinkify(r)}</span></div>`).join('')}</div>` : '';
+
+  modal.innerHTML = `
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="badges">
+      <span class="tag-static tag-neutral">${item.id}</span>
+      <span class="tag-static tag-neutral">${item.unit}</span>
+      <span class="tag-static" style="background:${ts.bg};color:${ts.fg};">${ts.icon} ${item.type}</span>
+    </div>
+    <h2>${item.title}</h2>
+    <div class="section-label">🧭 탐구 배경</div>
+    <div class="bgbox">${item.bg}</div>
+    ${majorHtml}
+    <div class="section-label">🪜 세부 탐구 과정</div>
+    ${stepsHtml}
+    ${dataHtml}
+    ${resHtml}
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="copyPlan('${item.id}')">📋 탐구계획 복사</button>
+      <button class="btn btn-secondary" onclick="closeModal()">닫기</button>
+    </div>`;
+  overlay.classList.add('show');
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('show'); }
+document.getElementById('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+function copyPlan(id){
+  const item=DATA.find(d=>d.id===id);
+  let text = `[${item.unit}] ${item.title}\n\n`;
+  if(item.majors.length) text += `▶ 추천 진로 분야: ${item.majors.join(', ')}\n\n`;
+  text += `▶ 탐구 배경\n${item.bg}\n\n▶ 세부 탐구 과정\n`;
+  item.steps.forEach((s,i)=>{ text += `${i+1}. ${s.summary}\n`; });
+  if(item.dataUsed.length) text += `\n▶ 활용 데이터/사이트\n`+item.dataUsed.map(d=>`- ${d}`).join('\n')+'\n';
+  if(item.resources.length) text += `\n▶ 추천 도서 · 참고자료\n`+item.resources.map(d=>`- ${d}`).join('\n')+'\n';
+  navigator.clipboard.writeText(text).then(()=> alert('탐구계획이 복사되었습니다! ✍️')).catch(()=> alert('복사에 실패했습니다.'));
+}
+
+/* ============ 7. 컨트롤 바인딩 ============ */
+document.getElementById('unitSelect').addEventListener('change', e=>{ state.unit=e.target.value; render(); });
+document.getElementById('searchInput').addEventListener('input', e=>{ state.q=e.target.value.trim(); render(); });
+document.getElementById('randomBtn').addEventListener('click', ()=>{
+  const pool=DATA.filter(matchesFilter); const list=pool.length?pool:DATA;
+  openModal(list[Math.floor(Math.random()*list.length)].id);
+});
+document.getElementById('adminToggleBtn').addEventListener('click', ()=> document.getElementById('adminPanel').classList.toggle('open'));
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const html=document.documentElement; const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+  html.setAttribute('data-theme', next); localStorage.setItem('es_theme', next);
+});
+(function initTheme(){ const saved=localStorage.getItem('es_theme'); if(saved) document.documentElement.setAttribute('data-theme', saved); })();
+
+document.getElementById('loadUrlBtn').addEventListener('click', ()=> loadFromURL(document.getElementById('sheetUrlInput').value.trim()));
+document.getElementById('refreshUrlBtn').addEventListener('click', ()=>{
+  const url=document.getElementById('sheetUrlInput').value.trim()||currentSheetUrl;
+  if(!url){ showMsg('먼저 구글시트 CSV 링크를 입력해주세요.','error'); return; }
+  loadFromURL(url);
+});
+document.getElementById('showDebugBtn').addEventListener('click', async ()=>{
+  const url=document.getElementById('sheetUrlInput').value.trim()||currentSheetUrl;
+  if(!url){ showMsg('먼저 링크를 입력해주세요.','error'); return; }
+  try{
+    const res=await fetch(url, {cache:'no-store'});
+    const text=await res.text();
+    const rows=parseCSVRaw(text);
+    const headers = rows[0] || [];
+    document.getElementById('debugBox').style.display='block';
+    document.getElementById('debugBox').textContent =
+      `열 개수: ${headers.length}\n헤더 목록:\n`+headers.map((h,i)=>`  [${i}] ${h}`).join('\n')+
+      `\n\n총 데이터 행 수: ${rows.length-1}`+
+      (rows[1] ? `\n\n첫 번째 데이터 행 예시:\n`+headers.map((h,i)=>`  ${h}: ${(rows[1][i]||'').slice(0,80)}`).join('\n') : '');
+  }catch(err){
+    document.getElementById('debugBox').style.display='block';
+    document.getElementById('debugBox').textContent = '읽기 실패: '+err.message;
+  }
+});
+document.getElementById('fileInput').addEventListener('change', e=>{
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const {items,warnings}=parseCSVToItems(reader.result);
+      if(items.length===0) throw new Error('유효한 데이터가 없습니다.');
+      applyNewData(items,{type:'file',label:file.name,updatedAt:Date.now()});
+      showMsg(`✅ 파일에서 ${items.length}개 항목을 불러왔습니다.`+(warnings.length?` (⚠️ ${warnings.length}건 제외)`:''),'success');
+    }catch(err){ showMsg('❌ 파일 처리 오류: '+err.message,'error'); }
+  };
+  reader.readAsText(file,'utf-8');
+});
+document.getElementById('applyPasteBtn').addEventListener('click', ()=>{
+  const text=document.getElementById('pasteArea').value;
+  try{
+    const {items,warnings}=parseCSVToItems(text);
+    if(items.length===0) throw new Error('유효한 데이터가 없습니다.');
+    applyNewData(items,{type:'paste',updatedAt:Date.now()});
+    showMsg(`✅ ${items.length}개 항목을 적용했습니다.`+(warnings.length?` (⚠️ ${warnings.length}건 제외)`:''),'success');
+  }catch(err){ showMsg('❌ 처리 오류: '+err.message,'error'); }
+});
+document.getElementById('copyHeaderBtn').addEventListener('click', ()=>{
+  const header='단원명,탐구 유형,탐구 주제,탐구 배경,세부 탐구 과정,활용 데이터/사이트,추천 도서/참고자료,전공분야';
+  navigator.clipboard.writeText(header).then(()=> showMsg('표준 헤더 행이 복사되었습니다.','success'));
+});
+document.getElementById('downloadCurrentBtn').addEventListener('click', ()=>{
+  const header=['단원명','탐구 유형','탐구 주제','탐구 배경','세부 탐구 과정','활용 데이터/사이트','추천 도서/참고자료','전공분야'];
+  const rows=DATA.map(it=>[
+    it.unit,it.type,it.title,it.bg,
+    it.steps.map((s,i)=>`${i+1}. ${s.summary}`).join(' / '),
+    it.dataUsed.join(', '), it.resources.join(', '), it.majors.join('/')
+  ]);
+  downloadCSV('탐구주제_현재데이터.csv', [header, ...rows]);
+});
+document.getElementById('downloadBlankBtn').addEventListener('click', ()=>{
+  const header=['단원명','탐구 유형','탐구 주제','탐구 배경','세부 탐구 과정','활용 데이터/사이트','추천 도서/참고자료','전공분야'];
+  const example=['4-1. 새 단원 예시','개념 심화 탐구형','새 탐구 주제를 입력하세요','탐구 배경을 입력하세요',
+    '1. 첫 번째 세부 과정 / 2. 두 번째 세부 과정 / 3. 세 번째 세부 과정',
+    '기상청 API, NASA Worldview','『추천 도서명』(저자), 참고 사이트 https://example.com','대기과학/환경과학 (선택)'];
+  downloadCSV('탐구주제_빈양식.csv', [header, example]);
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('현재 데이터를 지우고 기본 안내 데이터로 되돌릴까요?')) resetToDefault();
+});
+
+/* ============ 8. 초기화 ============ */
+function init(){
+  document.getElementById('sheetUrlInput').value=currentSheetUrl;
+  DATA = DEFAULT_DATA; hasMajorsData=false;
+  rebuildAllUIfromData();
+  updateSourceStatusLine({type:'default'});
+  if(CONFIG.SHEET_CSV_URL) loadFromURL(CONFIG.SHEET_CSV_URL);
+}
+init();
+</script>
+</body>
+</html>
